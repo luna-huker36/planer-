@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f6fb">
+  <title>apple app</title>
+  <link rel="stylesheet" href="/styles.css?v=5">
+  <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+  <script src="/app.js?v=5" defer></script>
+</head>
+<body>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-brand" viewBox="0 0 24 24"><path d="M12 2v5m0 10v5M2 12h5m10 0h5M5 5l3.5 3.5m7 7L19 19M5 19l3.5-3.5m7-7L19 5"/></symbol>
+    <symbol id="i-today" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="15" rx="2.5"/><path d="M7.5 3.5v4m9-4v4m-13 3h17m-12 5h2"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="m3 13 3-7h12l3 7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 13h5l1.5 2.5h5L16 13h5"/></symbol>
+    <symbol id="i-plans" viewBox="0 0 24 24"><path d="m12 4 8 4.5-8 4.5-8-4.5 8-4.5Zm-8 8.5 8 4.5 8-4.5m-16 4 8 4.5 8-4.5"/></symbol>
+    <symbol id="i-done" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12 2.3 2.5 4.9-5"/></symbol>
+    <symbol id="i-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m13.5 6.5 4 4M4 20l4.5-1 11-11a2.8 2.8 0 1 0-4-4l-11 11L4 20Z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.6"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4m0 1c4-4 8 3 13-1v10c-5 4-9-3-13 1"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2m0 15v2m9.5-9.5h-2m-15 0h-2m16.2-6.7-1.4 1.4M6.7 17.3l-1.4 1.4m13.4 0-1.4-1.4M6.7 6.7 5.3 5.3"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.4 14.4A8.7 8.7 0 0 1 9.6 3.6 8.7 8.7 0 1 0 20.4 14.4Z"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark"><svg aria-hidden="true"><use href="#i-brand"/></svg></span><span>apple app</span></div>
+      <nav class="nav" aria-label="Разделы планера">
+        <button type="button" data-view="day" aria-current="page"><svg aria-hidden="true"><use href="#i-today"/></svg><span>Мой день</span></button>
+        <button type="button" data-view="inbox"><svg aria-hidden="true"><use href="#i-inbox"/></svg><span>Входящие</span><span id="inbox-count" class="nav-count" aria-hidden="true" hidden></span></button>
+        <button type="button" data-view="upcoming"><svg aria-hidden="true"><use href="#i-plans"/></svg><span>Планы</span></button>
+        <button type="button" data-view="done"><svg aria-hidden="true"><use href="#i-done"/></svg><span>Готово</span></button>
+      </nav>
+      <div class="theme-switch" role="group" aria-label="Тема оформления">
+        <button type="button" data-theme-choice="light" aria-label="Светлая тема" aria-pressed="false" title="Светлая тема"><svg aria-hidden="true"><use href="#i-sun"/></svg></button>
+        <button type="button" data-theme-choice="dark" aria-label="Тёмная тема" aria-pressed="false" title="Тёмная тема"><svg aria-hidden="true"><use href="#i-moon"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+      <header class="page-head frame">
+        <h1 id="page-title">Мой день</h1>
+        <button type="button" class="primary head-add" data-action="add"><svg><use href="#i-add"/></svg><span>Новая задача</span></button>
+      </header>
+
+      <div class="message frame" id="message" hidden><span id="message-text"></span><button type="button" data-action="retry">Повторить</button></div>
+
+      <section class="hero frame" id="hero" aria-label="План дня">
+        <div class="hero-copy">
+          <p id="hero-label" class="hero-label"></p>
+          <h2 id="hero-title"></h2>
+          <button type="button" class="date-jump" data-action="calendar"><svg aria-hidden="true"><use href="#i-today"/></svg>Выбрать дату</button>
+        </div>
+        <div class="hero-progress">
+          <div id="progress-track" class="progress-ring" role="progressbar" aria-label="Прогресс дня" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-face">
+              <span id="progress-value"></span>
+              <span id="progress-caption"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="week" id="week" aria-label="Дни недели">
+          <div class="week-inner frame">
+            <div class="week-head">
+              <span id="week-range"></span>
+              <button type="button" class="text-button" data-action="today">К сегодня</button>
+              <div class="stepper">
+                <button type="button" data-action="week-prev" aria-label="Предыдущая неделя"><svg><use href="#i-left"/></svg></button>
+                <button type="button" data-action="week-next" aria-label="Следующая неделя"><svg><use href="#i-right"/></svg></button>
+              </div>
+            </div>
+            <div class="week-days" id="week-days"></div>
+          </div>
+      </section>
+
+      <div class="layout frame">
+          <section class="tasks" aria-labelledby="tasks-heading">
+            <div class="tasks-head"><h2 id="tasks-heading" tabindex="-1">Задачи</h2><span class="task-total" id="task-total"></span></div>
+            <div id="task-groups" aria-busy="true">
+              <div class="empty panel">Загружаем задачи…</div>
+            </div>
+          </section>
+
+        <div class="rail">
+          <section class="calendar panel" id="calendar" aria-labelledby="calendar-heading">
+            <div class="calendar-head">
+              <h2 id="calendar-heading" tabindex="-1">Календарь</h2>
+              <div class="stepper">
+                <button type="button" data-action="month-prev" aria-label="Предыдущий месяц"><svg><use href="#i-left"/></svg></button>
+                <button type="button" data-action="month-next" aria-label="Следующий месяц"><svg><use href="#i-right"/></svg></button>
+              </div>
+            </div>
+            <div id="month-label" class="month-label" aria-live="polite"></div>
+            <div class="calendar-grid" aria-label="Дни месяца" id="calendar-days">
+              <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+            </div>
+          </section>
+
+          <p class="rail-note" id="zone-label" hidden><svg><use href="#i-clock"/></svg><span></span></p>
+        </div>
+      </div>
+  </main>
+
+  <dialog id="task-dialog" aria-labelledby="dialog-heading">
+    <form id="task-form">
+      <div class="dialog-head"><h2 id="dialog-heading">Новая задача</h2><button type="button" class="icon-button" data-action="close" aria-label="Закрыть"><svg><use href="#i-close"/></svg></button></div>
+      <label>Название<input name="title" type="text" placeholder="Что нужно сделать?" maxlength="160" required></label>
+      <div class="form-row">
+        <label>Дата<input name="day" type="date" min="1900-01-01" max="9998-12-31"></label>
+        <label>Начало<input name="time" type="time"></label>
+      </div>
+      <label id="duration-field" hidden>Длительность, мин<input name="duration" type="number" inputmode="numeric" min="1" max="1440" step="1" placeholder="30" disabled></label>
+      <button type="button" class="text-button clear-date" data-action="clear-date">Убрать дату и время</button>
+      <label>Приоритет<select name="priority"><option value="normal">Обычный</option><option value="high">Высокий</option></select></label>
+      <label>Заметка<textarea name="notes" rows="3" maxlength="1000" placeholder="Детали задачи"></textarea></label>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="delete-button" data-action="delete" hidden>Удалить</button>
+        <button type="submit" class="primary save-button">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="delete-dialog" aria-labelledby="delete-heading">
+    <div class="dialog-head"><h2 id="delete-heading">Удалить задачу?</h2></div>
+    <p id="delete-title"></p>
+    <p class="form-error" id="delete-error" role="alert" hidden></p>
+    <div class="dialog-actions">
+      <button type="button" class="secondary" data-action="cancel-delete">Отмена</button>
+      <button type="button" class="danger" data-action="confirm-delete">Удалить</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
