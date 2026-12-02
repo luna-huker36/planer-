@@ -1,0 +1,6 @@
+.env
+data/
+__pycache__/
+*.sqlite3*
+*.swp
+.DS_Store
